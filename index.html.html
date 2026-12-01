@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica RMZ · Vista previa</title>
+<style>
+:root{--navy:#03045e;--turq:#00b4d8;--turq-soft:#e3f6fb;--mist:#f4f8fb;--ink:#16213e;--muted:#5b6b82;--line:#d9e3ec;--white:#fff;--ok:#1f8a70;--warn:#b7791f;--side:#03045e;--sideink:#cfe9f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mist:#0e1630;--white:#142046;--ink:#e8eefc;--muted:#9fb0d0;--line:#26356b;--turq-soft:#0f2c4a;--side:#020343;--navy:#9fd8ff}}
+:root[data-theme="dark"]{--mist:#0e1630;--white:#142046;--ink:#e8eefc;--muted:#9fb0d0;--line:#26356b;--turq-soft:#0f2c4a;--side:#020343;--navy:#9fd8ff}
+*{box-sizing:border-box}
+html{height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100%;background:var(--mist);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:248px 1fr;grid-template-rows:auto 1fr}
+body>input{position:absolute;opacity:0;pointer-events:none}
+header{grid-column:1/-1;background:var(--white);border-bottom:3px solid var(--turq);padding:8px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:42px;height:42px}
+.brand h1{margin:0;font-size:22px;font-style:italic;font-weight:800;color:var(--navy);letter-spacing:-.5px}
+.clock{margin-left:auto;color:var(--muted);font-size:13px}
+.role{display:flex;border:1px solid var(--navy);border-radius:8px;overflow:hidden}
+.role label{padding:7px 14px;cursor:pointer;font-weight:700;color:var(--navy);font-size:13px}
+#ro:checked~header label[for=ro],#ad:checked~header label[for=ad]{background:var(--navy);color:var(--white)}
+aside{background:var(--side);color:var(--sideink);padding:10px 8px;overflow-y:auto}
+details{margin-bottom:4px}
+summary{cursor:pointer;padding:9px 10px;border-radius:6px;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";opacity:.7}
+details:not([open])>summary::after{content:"▸"}
+summary:hover{background:rgba(255,255,255,.08)}
+aside label{display:block;padding:6px 10px 6px 22px;margin:1px 0;border-radius:6px;cursor:pointer;font-size:13px;border-left:3px solid transparent}
+aside label:hover{background:rgba(255,255,255,.08)}
+aside .adm,.view,.noacc,.pane,#caja{display:none}
+#ad:checked~aside .adm{display:block}
+#ro:checked~main .noacc{display:none}
+:is(#v1,#v2,#v3):checked~main #caja{display:block}
+#v1:checked~main .p1,#v2:checked~main .p2,#v3:checked~main .p3{display:block}
+#v4:checked~main #w4,#v5:checked~main #w5,#v6:checked~main #w6,#v7:checked~main #w7,#v8:checked~main #w8,#v9:checked~main #w9,#v10:checked~main #w10,#v11:checked~main #w11,#v12:checked~main #w12,#v13:checked~main #w13,#v14:checked~main #w14,#v15:checked~main #w15,#v16:checked~main #w16{display:block}
+#ro:checked~:is(#v4,#v5,#v6,#v7,#v8,#v9,#v10,#v11,#v12,#v13,#v14,#v15,#v16):checked~main .noacc{display:block}
+#ro:checked~main .view{display:none!important}
+#v1:checked~* label[for=v1],#v2:checked~* label[for=v2],#v3:checked~* label[for=v3],#v4:checked~* label[for=v4],#v5:checked~* label[for=v5],#v6:checked~* label[for=v6],#v7:checked~* label[for=v7],#v8:checked~* label[for=v8],#v9:checked~* label[for=v9],#v10:checked~* label[for=v10],#v11:checked~* label[for=v11],#v12:checked~* label[for=v12],#v13:checked~* label[for=v13],#v14:checked~* label[for=v14],#v15:checked~* label[for=v15],#v16:checked~* label[for=v16]{background:rgba(0,180,216,.22);color:#fff;border-left-color:var(--turq)}
+main{padding:14px 18px 28px;min-width:0}
+h2{margin:0 0 2px;font-size:19px;color:var(--navy)}
+h3{margin:0 0 8px;font-size:14px;color:var(--navy)}
+.sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--turq-soft);color:var(--navy);margin-bottom:8px}
+.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--turq);border-radius:6px;padding:6px 10px}
+.sum span{display:block;font-size:11px;color:var(--muted)}.sum b{color:var(--navy);font-size:15px}
+.sum div.tot{background:var(--navy);border-color:var(--navy)}.sum .tot span,.sum .tot b{color:#fff}
+.inner{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+.inner label{padding:8px 14px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.inner label:hover{color:var(--navy)}
+#v1:checked~* .inner label[for=v1],#v2:checked~* .inner label[for=v2],#v3:checked~* .inner label[for=v3]{color:var(--navy);border-color:var(--turq)}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],input[type=month],select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--turq);outline-offset:1px}
+.btn{font:inherit;font-weight:700;padding:7px 14px;border-radius:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--navy)}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+th{background:var(--turq-soft);color:var(--navy);text-align:left;padding:6px 8px;border-bottom:2px solid var(--turq)}
+td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+td input{padding:3px 6px;width:64px;text-align:right}
+tfoot td{font-weight:700;background:var(--mist)}
+.pill{padding:1px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.ok{background:#d6f0e8;color:#14604d}.wa{background:#fbecc8;color:#7a5410}.no{background:#f9d9d9;color:#8a2b2b}
+.diff{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;background:#fbecc8;color:#7a5410;font-weight:700;margin-top:10px}
+.note{font-size:12px;color:var(--muted);margin:6px 0 0}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}.clock{margin-left:0}}
+</style>
+</head>
+<body>
+<input type="radio" name="role" id="ro" checked aria-label="Operaciones / Cobro"><input type="radio" name="role" id="ad" aria-label="Administrador">
+<input type="radio" name="v" id="v1" checked><input type="radio" name="v" id="v2"><input type="radio" name="v" id="v3"><input type="radio" name="v" id="v4"><input type="radio" name="v" id="v5"><input type="radio" name="v" id="v6"><input type="radio" name="v" id="v7"><input type="radio" name="v" id="v8"><input type="radio" name="v" id="v9"><input type="radio" name="v" id="v10"><input type="radio" name="v" id="v11"><input type="radio" name="v" id="v12"><input type="radio" name="v" id="v13"><input type="radio" name="v" id="v14"><input type="radio" name="v" id="v15"><input type="radio" name="v" id="v16">
+
+<header>
+  <div class="brand">
+    <svg viewBox="200 210 680 700" role="img" aria-label="Logotipo Clínica RMZ">
+      <g fill="#03045e">
+        <path d="M545 230A90 90 0 0 1 545 384A90 90 0 0 1 545 230Z"/>
+        <path d="M341 341A128 128 0 0 1 514 514A128 128 0 0 1 341 341Z"/>
+        <path d="M229 545A90 90 0 0 1 383 545A90 90 0 0 1 229 545Z"/>
+        <path d="M311 779A150 150 0 0 0 513 578A150 150 0 0 0 311 779Z"/>
+        <path d="M577 577A128 128 0 0 0 750 750A128 128 0 0 0 577 577Z"/>
+        <path d="M708 545A90 90 0 0 1 862 545A90 90 0 0 1 708 545Z"/>
+        <path d="M545 707A90 90 0 0 1 545 861A90 90 0 0 1 545 707Z"/>
+      </g>
+      <path fill="#00b4d8" d="M579 512A230 230 0 0 1 848 242A230 230 0 0 1 579 512Z"/>
+    </svg>
+    <h1>Clínica RMZ</h1>
+  </div>
+  <span class="clock">01/12/2026 · 09:41</span>
+  <div class="role" role="group" aria-label="Rol"><label for="ro">Operaciones / Cobro</label><label for="ad">Administrador</label></div>
+</header>
+
+<aside>
+  <details open><summary>Caja</summary>
+    <label for="v1">Crear factura / recibo</label><label for="v2">Línea de tiempo del turno</label><label for="v3">Cierre de turno y arqueo</label></details>
+  <details class="adm" open><summary>1. Ingresos</summary>
+    <label for="v4">Comprobantes y servicios</label><label for="v5">Cotejo con agenda</label><label for="v6">Abonos / paquetes</label></details>
+  <details class="adm"><summary>2. Tesorería</summary>
+    <label for="v7">Arqueos y cierres de turno</label><label for="v8">Conciliación efectivo y transferencias</label><label for="v9">Liquidación de comisiones</label></details>
+  <details class="adm"><summary>3. Adquisición y pagos</summary>
+    <label for="v10">Requisiciones y compras</label><label for="v11">Kardex de insumos</label><label for="v12">Egresos y pagos</label><label for="v13">Equipos y muestras de visitadores médicos</label></details>
+  <details class="adm"><summary>4. Informe financiero</summary>
+    <label for="v14">Resumen y resultado mensual</label><label for="v15">Auxiliares y conciliaciones</label><label for="v16">Respaldo / exportación</label></details>
+</aside>
+
+<main>
+<div class="card noacc"><span class="tag">Acceso restringido</span><h2>Disponible solo para Administrador</h2><p class="sub">Cambia el rol en el encabezado para ver esta sección.</p></div>
+
+<!-- CAJA -->
+<section id="caja">
+  <div class="sum">
+    <div><span>Período</span><b>01/12 · Turno AM</b></div><div><span>Usuario</span><b>Caja 1</b></div><div><span>Tasa de cambio</span><b>C$ 00.00 / US$</b></div>
+    <div><span>Saldo inicial</span><b>C$ 0,000</b></div><div><span>Efectivo</span><b>C$ 0,000</b></div><div><span>Transferencias</span><b>C$ 0,000</b></div><div><span>Gastos</span><b>C$ 0,000</b></div><div class="tot"><span>Total recaudado</span><b>C$ 0,000</b></div>
+  </div>
+  <div class="inner"><label for="v1">Crear factura / recibo</label><label for="v2">Línea de tiempo</label><label for="v3">Cierre de turno y arqueo</label></div>
+
+  <div class="pane p1">
+    <div class="card"><span class="tag">Administrativo y financiero</span>
+      <div class="grid g4">
+        <label class="f">Código de paciente<input type="text" placeholder="P-0000"></label>
+        <label class="f">Servicio<select><option>Limpieza facial profunda</option><option>Masaje corporal</option><option>Terapia complementaria</option></select></label>
+        <label class="f">Monto<input type="number" placeholder="0.00"></label>
+        <label class="f">Forma de pago<select><option>Efectivo C$</option><option>Efectivo US$</option><option>Transferencia</option><option>Tarjeta</option></select></label>
+      </div>
+      <div class="act"><button class="btn">Emitir factura / recibo</button><button class="btn alt">Limpiar</button></div></div>
+    <div class="card"><h3>Transacciones del turno</h3><div class="tw"><table>
+      <thead><tr><th>N.º</th><th>Hora</th><th>Paciente</th><th>Servicio</th><th>Pago</th><th class="n">Monto</th></tr></thead>
+      <tbody><tr><td>RMZ-0001</td><td>08:10</td><td>P-0001</td><td>Limpieza facial profunda</td><td>Efectivo</td><td class="n">C$ 000.00</td></tr>
+      <tr><td>RMZ-0002</td><td>09:05</td><td>P-0002</td><td>Masaje corporal</td><td>Transferencia</td><td class="n">C$ 000.00</td></tr></tbody>
+      <tfoot><tr><td colspan="5">Total</td><td class="n">C$ 000.00</td></tr></tfoot></table></div></div>
+  </div>
+
+  <div class="pane p2"><div class="card"><div class="tw"><table>
+    <thead><tr><th>Descripción</th><th>Fecha / hora</th><th class="n">Ingreso</th><th class="n">Egreso</th><th class="n">Resultado</th></tr></thead>
+    <tbody><tr><td>Saldo inicial de caja</td><td>01/12 07:55</td><td class="n">0,000.00</td><td class="n"></td><td class="n">0,000.00</td></tr>
+    <tr><td>Cobro RMZ-0001</td><td>01/12 08:10</td><td class="n">000.00</td><td class="n"></td><td class="n">0,000.00</td></tr>
+    <tr><td>Compra menor: papelería</td><td>01/12 08:40</td><td class="n"></td><td class="n">000.00</td><td class="n">0,000.00</td></tr>
+    <tr><td>Cobro RMZ-0002 (transferencia)</td><td>01/12 09:05</td><td class="n">000.00</td><td class="n"></td><td class="n">0,000.00</td></tr></tbody></table></div></div></div>
+
+  <div class="pane p3"><div class="card"><span class="tag">Administrativo y financiero</span><div class="grid g2">
+    <div class="tw"><h3>Córdobas (C$)</h3><table style="min-width:0"><thead><tr><th>Denominación</th><th class="n">Cantidad</th><th class="n">Subtotal</th></tr></thead><tbody>
+      <tr><td>1,000</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr><tr><td>500</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr>
+      <tr><td>200</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr><tr><td>100</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr>
+      <tr><td>50</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr><tr><td>20</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr>
+      <tr><td>10</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr><tr><td>Monedas</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr></tbody>
+      <tfoot><tr><td colspan="2">Total C$</td><td class="n">0.00</td></tr></tfoot></table></div>
+    <div class="tw"><h3>Dólares (US$)</h3><table style="min-width:0"><thead><tr><th>Denominación</th><th class="n">Cantidad</th><th class="n">Subtotal</th></tr></thead><tbody>
+      <tr><td>100</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr><tr><td>50</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr>
+      <tr><td>20</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr><tr><td>10</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr>
+      <tr><td>5</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr><tr><td>1</td><td class="n"><input type="number" placeholder="0"></td><td class="n">0.00</td></tr></tbody>
+      <tfoot><tr><td colspan="2">Total US$</td><td class="n">0.00</td></tr></tfoot></table></div></div>
+    <div class="diff"><span>Diferencia (contado − esperado)</span><span>C$ 0.00</span></div></div>
+    <div class="card"><h3>Comprobante de entrega</h3><div class="grid g4">
+      <label class="f">Entrega<input type="text" placeholder="Usuario de caja"></label><label class="f">Recibe<input type="text" placeholder="Administración"></label>
+      <label class="f">Efectivo entregado<input type="text" value="C$ 0.00 / US$ 0.00" readonly></label><label class="f">Transferencias<input type="text" value="C$ 0.00" readonly></label></div>
+      <div class="act"><button class="btn">Cerrar turno</button><button class="btn alt">Vista de comprobante</button></div></div>
+  </div>
+</section>
+
+<!-- 1 INGRESOS -->
+<section class="view" id="w4"><h2>Comprobantes y servicios</h2><p class="sub">Ingresos registrados por servicio.</p>
+ <div class="card"><div class="grid g4"><label class="f">Mes<input type="month" value="2026-12"></label><label class="f">Servicio<select><option>Todos</option></select></label><label class="f">Estado<select><option>Todos</option></select></label></div>
+ <div class="tw" style="margin-top:10px"><table><thead><tr><th>Fecha</th><th>Comprobante</th><th>Paciente</th><th>Servicio</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody>
+ <tr><td>01/12</td><td>RMZ-0001</td><td>P-0001</td><td>Limpieza facial</td><td class="n">000.00</td><td><span class="pill ok">Pagado</span></td></tr><tr><td>02/12</td><td>RMZ-0003</td><td>P-0003</td><td>Terapia</td><td class="n">000.00</td><td><span class="pill wa">Pendiente</span></td></tr></tbody></table></div></div></section>
+<section class="view" id="w5"><h2>Cotejo con agenda</h2><p class="sub">Citas agendadas frente a servicios cobrados.</p>
+ <div class="card"><div class="tw"><table><thead><tr><th>Fecha</th><th>Cita</th><th>Paciente</th><th>Servicio agendado</th><th>Comprobante</th><th>Resultado</th></tr></thead><tbody>
+ <tr><td>01/12</td><td>09:00</td><td>P-0001</td><td>Limpieza facial</td><td>RMZ-0001</td><td><span class="pill ok">Coincide</span></td></tr><tr><td>01/12</td><td>11:00</td><td>P-0004</td><td>Masaje</td><td>—</td><td><span class="pill no">Sin cobro</span></td></tr></tbody></table></div></div></section>
+<section class="view" id="w6"><h2>Abonos / paquetes</h2><p class="sub">Paquetes de sesiones y saldos.</p>
+ <div class="card"><div class="grid g4"><label class="f">Código de paciente<input type="text" placeholder="P-0000"></label><label class="f">Paquete<select><option>6 sesiones faciales</option></select></label><label class="f">Abono<input type="number" placeholder="0.00"></label></div><div class="act"><button class="btn">Registrar abono</button></div>
+ <div class="tw" style="margin-top:10px"><table><thead><tr><th>Paciente</th><th>Paquete</th><th class="n">Total</th><th class="n">Abonado</th><th class="n">Saldo</th><th>Sesiones</th></tr></thead><tbody><tr><td>P-0002</td><td>6 faciales</td><td class="n">000.00</td><td class="n">000.00</td><td class="n">000.00</td><td>2 / 6</td></tr></tbody></table></div></div></section>
+
+<!-- 2 TESORERÍA -->
+<section class="view" id="w7"><h2>Arqueos y cierres de turno</h2><p class="sub">Revisión de cierres entregados por caja.</p>
+ <div class="card"><div class="tw"><table><thead><tr><th>Fecha</th><th>Turno</th><th>Usuario</th><th class="n">Esperado</th><th class="n">Contado</th><th class="n">Diferencia</th><th>Estado</th></tr></thead><tbody>
+ <tr><td>30/11</td><td>AM</td><td>Caja 1</td><td class="n">0,000.00</td><td class="n">0,000.00</td><td class="n">0.00</td><td><span class="pill ok">Aprobado</span></td></tr><tr><td>01/12</td><td>AM</td><td>Caja 1</td><td class="n">0,000.00</td><td class="n">0,000.00</td><td class="n">00.00</td><td><span class="pill wa">Por revisar</span></td></tr></tbody></table></div></div></section>
+<section class="view" id="w8"><h2>Conciliación efectivo y transferencias</h2><p class="sub">Cotejo con depósitos y estado bancario.</p>
+ <div class="grid g2"><div class="card"><h3>Efectivo</h3><div class="tw"><table style="min-width:0"><tbody><tr><td>Cobrado en caja</td><td class="n">000.00</td></tr><tr><td>Depositado</td><td class="n">000.00</td></tr><tr><td><b>Diferencia</b></td><td class="n"><b>000.00</b></td></tr></tbody></table></div></div>
+ <div class="card"><h3>Transferencias</h3><div class="tw"><table style="min-width:0"><tbody><tr><td>Registrado en caja</td><td class="n">000.00</td></tr><tr><td>Acreditado en banco</td><td class="n">000.00</td></tr><tr><td><b>Diferencia</b></td><td class="n"><b>000.00</b></td></tr></tbody></table></div></div></div></section>
+<section class="view" id="w9"><h2>Liquidación de comisiones</h2><p class="sub">Comisiones por profesional y mes.</p>
+ <div class="card"><div class="grid g4"><label class="f">Mes<input type="month" value="2026-12"></label><label class="f">Porcentaje base<input type="number" placeholder="%"></label></div>
+ <div class="tw" style="margin-top:10px"><table><thead><tr><th>Profesional</th><th class="n">Ventas</th><th class="n">%</th><th class="n">Comisión</th><th>Estado</th></tr></thead><tbody>
+ <tr><td>Profesional 1</td><td class="n">000.00</td><td class="n">00</td><td class="n">000.00</td><td><span class="pill wa">Por pagar</span></td></tr><tr><td>Profesional 2</td><td class="n">000.00</td><td class="n">00</td><td class="n">000.00</td><td><span class="pill ok">Pagada</span></td></tr></tbody></table></div></div></section>
+
+<!-- 3 ADQUISICIÓN Y PAGOS -->
+<section class="view" id="w10"><h2>Requisiciones y compras</h2><p class="sub">Solicitudes de insumos y órdenes de compra.</p>
+ <div class="card"><div class="grid g4"><label class="f">Insumo<select><option>Seleccionar</option></select></label><label class="f">Cantidad<input type="number" placeholder="0"></label><label class="f">Proveedor<input type="text"></label></div><div class="act"><button class="btn">Crear requisición</button></div>
+ <div class="tw" style="margin-top:10px"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Insumo</th><th class="n">Cant.</th><th>Proveedor</th><th>Estado</th></tr></thead><tbody><tr><td>REQ-001</td><td>02/12</td><td>Aceite de masaje</td><td class="n">00</td><td>Proveedor A</td><td><span class="pill wa">Pendiente</span></td></tr></tbody></table></div></div></section>
+<section class="view" id="w11"><h2>Kardex de insumos</h2><p class="sub">Existencias y movimientos.</p>
+ <div class="card"><div class="tw"><table><thead><tr><th>Insumo</th><th>Unidad</th><th class="n">Entradas</th><th class="n">Salidas</th><th class="n">Existencia</th><th class="n">Mínimo</th><th>Estado</th></tr></thead><tbody>
+ <tr><td>Crema hidratante facial</td><td>Frasco</td><td class="n">00</td><td class="n">00</td><td class="n">00</td><td class="n">05</td><td><span class="pill ok">Suficiente</span></td></tr><tr><td>Aceite de masaje</td><td>Litro</td><td class="n">00</td><td class="n">00</td><td class="n">00</td><td class="n">03</td><td><span class="pill wa">Bajo</span></td></tr><tr><td>Guantes desechables</td><td>Caja</td><td class="n">00</td><td class="n">00</td><td class="n">00</td><td class="n">04</td><td><span class="pill no">Agotado</span></td></tr></tbody></table></div></div></section>
+<section class="view" id="w12"><h2>Egresos y pagos</h2><p class="sub">Gastos y pagos a proveedores.</p>
+ <div class="card"><div class="grid g4"><label class="f">Fecha<input type="date"></label><label class="f">Categoría<select><option>Insumos</option><option>Servicios básicos</option><option>Alquiler</option></select></label><label class="f">Monto<input type="number" placeholder="0.00"></label></div><div class="act"><button class="btn">Registrar egreso</button></div>
+ <div class="tw" style="margin-top:10px"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Descripción</th><th class="n">Monto</th><th>Estado</th></tr></thead><tbody><tr><td>03/12</td><td>Insumos</td><td>Compra de aceites</td><td class="n">000.00</td><td><span class="pill ok">Pagado</span></td></tr><tr><td>05/12</td><td>Servicios</td><td>Energía eléctrica</td><td class="n">000.00</td><td><span class="pill wa">Por pagar</span></td></tr></tbody></table></div></div></section>
+<section class="view" id="w13"><h2>Equipos y muestras de visitadores médicos</h2><p class="sub">Control administrativo de equipos y muestras gratuitas recibidas de laboratorios.</p>
+ <div class="card"><span class="tag">Administrativo · sin datos de pacientes</span><div class="grid g4"><label class="f">Visitador<input type="text" placeholder="Nombre"></label><label class="f">Laboratorio<input type="text"></label><label class="f">Tipo<select><option>Muestra gratuita</option><option>Equipo en préstamo</option></select></label><label class="f">Producto / equipo<input type="text"></label><label class="f">Cantidad<input type="number" placeholder="0"></label><label class="f">Lote / serie<input type="text"></label><label class="f">Vencimiento<input type="date"></label><label class="f">Fecha de recepción<input type="date"></label></div>
+ <div class="act"><button class="btn">Registrar recepción</button></div>
+ <div class="tw" style="margin-top:10px"><table><thead><tr><th>Fecha</th><th>Visitador</th><th>Laboratorio</th><th>Tipo</th><th>Producto</th><th class="n">Cant.</th><th>Vence</th><th>Estado</th></tr></thead><tbody>
+ <tr><td>01/12</td><td>Visitador 1</td><td>Lab. A</td><td>Muestra</td><td>Sérum facial</td><td class="n">00</td><td>00/00/27</td><td><span class="pill ok">En existencia</span></td></tr><tr><td>01/12</td><td>Visitador 2</td><td>Lab. B</td><td>Equipo</td><td>Dermatoscopio</td><td class="n">01</td><td>—</td><td><span class="pill wa">En préstamo</span></td></tr></tbody></table></div></div></section>
+
+<!-- 4 INFORME FINANCIERO -->
+<section class="view" id="w14"><h2>Resumen y resultado mensual</h2><p class="sub">Estado de resultados del mes.</p>
+ <div class="sum"><div><span>Ingresos</span><b>C$ 000,000</b></div><div><span>Egresos</span><b>C$ 000,000</b></div><div><span>Comisiones</span><b>C$ 000,000</b></div><div class="tot"><span>Resultado</span><b>C$ 000,000</b></div></div>
+ <div class="card"><div class="tw"><table><thead><tr><th>Concepto</th><th class="n">Monto</th></tr></thead><tbody><tr><td>Ingresos por servicios</td><td class="n">000.00</td></tr><tr><td>(−) Insumos</td><td class="n">000.00</td></tr><tr><td>(−) Gastos operativos</td><td class="n">000.00</td></tr><tr><td>(−) Comisiones</td><td class="n">000.00</td></tr></tbody><tfoot><tr><td>Resultado del mes</td><td class="n">000.00</td></tr></tfoot></table></div></div></section>
+<section class="view" id="w15"><h2>Auxiliares y conciliaciones</h2><p class="sub">Saldos por cuenta y diferencias pendientes.</p>
+ <div class="card"><div class="tw"><table><thead><tr><th>Cuenta auxiliar</th><th class="n">Saldo libros</th><th class="n">Saldo real</th><th class="n">Diferencia</th><th>Estado</th></tr></thead><tbody><tr><td>Caja general</td><td class="n">000.00</td><td class="n">000.00</td><td class="n">0.00</td><td><span class="pill ok">Conciliada</span></td></tr><tr><td>Banco</td><td class="n">000.00</td><td class="n">000.00</td><td class="n">00.00</td><td><span class="pill wa">Pendiente</span></td></tr><tr><td>Comisiones por pagar</td><td class="n">000.00</td><td class="n">000.00</td><td class="n">0.00</td><td><span class="pill ok">Conciliada</span></td></tr></tbody></table></div></div></section>
+<section class="view" id="w16"><h2>Respaldo / exportación</h2><p class="sub">Copias de seguridad de la información administrativa y financiera.</p>
+ <div class="card"><div class="grid g4"><label class="f">Período<input type="month" value="2026-12"></label><label class="f">Contenido<select><option>Todo el período</option><option>Solo ingresos</option><option>Solo egresos</option></select></label><label class="f">Formato<select><option>Excel</option><option>PDF</option><option>CSV</option></select></label></div>
+ <div class="act"><button class="btn">Exportar</button><button class="btn alt">Crear respaldo</button></div><p class="note">Último respaldo: 00/00/2026 · 00:00</p></div></section>
+</main>
+</body>
+</html>
